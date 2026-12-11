@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090808">
+  <title>ASDRICK — Transfert impossible</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="magicianScreen" class="screen magician" hidden>
+    <header class="top"><span class="mark">♠</span><div><b>ASDRICK</b><small>TRANSFERT IMPOSSIBLE</small></div></header>
+    <section class="intro"><p class="eyebrow">UNE CARTE. DEUX TÉLÉPHONES.</p><h1>La carte traverse l’écran.</h1><p>Fais scanner le QR code. Quand le spectateur est prêt, passe ta bague NFC sur ton téléphone.</p></section>
+    <section class="link-panel"><div class="qr-wrap"><div id="joinQr" aria-label="QR code de connexion"></div><span id="qrFallback">Connexion en cours…</span></div><div class="link-copy"><strong>Connexion du spectateur</strong><span id="roomLabel">Préparation de la session…</span><small>Le spectateur voit une page noire jusqu’au transfert.</small></div></section>
+    <section class="transfer-stage" id="magicianStage" aria-label="Animation de transfert"><div class="phone magician-phone"><span>ASDRICK</span><div class="back-card"><i>♠</i><b>ASDRICK</b><i>♠</i></div><small>TON TÉLÉPHONE</small></div><div class="transfer-track"><div class="moving-card"><div class="card-back"><i>♠</i><b>ASDRICK</b><i>♠</i></div></div><span class="spark"></span><span class="spark"></span></div><div class="phone spectator-phone"><span>INVITÉ</span><div class="back-card"><i>♠</i><b>ASDRICK</b><i>♠</i></div><small>TÉLÉPHONE INVITÉ</small></div></section>
+    <p id="magicianStatus" class="status" role="status">Connexion à la régie…</p>
+    <div class="actions"><button id="copyLink" class="button secondary" type="button">Copier le lien QR</button><button id="resetOrder" class="button text" type="button">Régie · repartir au début</button></div>
+    <p class="footnote">Ordre des 52 cartes chargé depuis ta séquence ASDRICK.</p>
+  </main>
+  <main id="spectatorScreen" class="screen spectator" hidden>
+    <div class="spectator-brand"><span>♠</span><strong>ASDRICK</strong></div>
+    <div id="waitingState" class="waiting"><div class="waiting-orbit"><div class="waiting-back">♠</div></div><p>En attente du magicien…</p></div>
+    <section id="revealState" class="reveal" hidden><div class="photo-frame"><img id="receivedPhoto" alt="La carte révélée dans l’éventail d’Asdrick" /></div><p id="receivedName" class="received-name"></p><p class="received-caption">Une carte vient de traverser l’écran.</p></section>
+    <p id="spectatorStatus" class="spectator-status" aria-live="polite">En attente du magicien…</p>
+  </main>
+  <main id="errorScreen" class="screen error-screen" hidden><div class="spectator-brand"><span>♠</span><strong>ASDRICK</strong></div><h1>Session introuvable</h1><p id="errorMessage">Scanne à nouveau le QR code affiché par le magicien.</p></main>
+  <dialog id="pinDialog"><form method="dialog" id="pinForm"><h2>Régie magicien</h2><p>Code d’accès requis pour remettre la séquence à la carte 01.</p><label>Code à 4 chiffres<input id="pinInput" inputmode="numeric" autocomplete="one-time-code" maxlength="4" type="password" pattern="[0-9]{4}" required></label><p id="pinError" class="pin-error"></p><div class="dialog-actions"><button class="button secondary" value="cancel">Annuler</button><button class="button" value="confirm">Valider</button></div></form></dialog>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
